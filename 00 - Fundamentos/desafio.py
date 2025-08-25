@@ -2,6 +2,7 @@ menu = """
 
 [d] Depositar
 [s] Sacar
+[p] pix
 [e] Extrato
 [q] Sair
 
@@ -12,6 +13,9 @@ limite = 500
 extrato = ""
 numero_saques = 0
 LIMITE_SAQUES = 3
+LIMITE_PIX = 2
+chave_pix = 0
+numero_pix = 0
 
 while True:
 
@@ -40,18 +44,45 @@ while True:
             print("Operação falhou! Você não tem saldo suficiente.")
 
         elif excedeu_limite:
-            print("Operação falhou! O valor do saque excede o limite.")
+            print("Operação falhou! O valor do saque excede o limite")
 
         elif excedeu_saques:
-            print("Operação falhou! Número máximo de saques excedido.")
+            print("Operação falhou! Número máximo de saques excedido.")  
 
         elif valor > 0:
             saldo -= valor
-            extrato += f"Saque: R$ {valor:.2f}\n"
+            extrato += f"Saque R$ {valor:.2f}\n"
             numero_saques += 1
 
         else:
-            print("Operação falhou! O valor informado é inválido.")
+            print("Operação fahlou! O Valor informado é inválido.")
+
+    elif opcao == "p":
+        input("Informe a chave pix: ")
+        valor = float(input("Informe o valor do pix: "))
+
+        excedeu_saldo = valor > saldo
+
+        excedeu_limite = valor > limite
+
+        excedeu_pix = numero_pix >= LIMITE_PIX
+
+        if excedeu_saldo:
+            print("Operação falhou! Você não tem saldo suficiente.")
+
+        elif excedeu_limite:
+            print("Operação falhou! O valor do saque excede o limite")
+
+        elif excedeu_pix:
+            print("Operação falhou! Número máximo de pix excedido.")  
+
+        elif valor > 0:
+            saldo -= valor
+            extrato += f"Pix R$ {valor:.2f}\n"
+            numero_pix += 1
+
+        else:
+            print("Operação fahlou! O Valor informado é inválido.")
 
     elif opcao == "e":
         print("\n================ EXTRATO ================")
